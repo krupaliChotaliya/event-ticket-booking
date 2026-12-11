@@ -1,6 +1,9 @@
 from fastapi import FastAPI
 
-from app.api import health
+from app.api import auth, health
+from app.core.errors import register_exception_handlers
 
 app = FastAPI(title="Event Ticket Booking API")
+register_exception_handlers(app)
 app.include_router(health.router, prefix="/api")
+app.include_router(auth.router, prefix="/api")
