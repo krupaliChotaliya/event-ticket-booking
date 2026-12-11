@@ -24,6 +24,14 @@ class UnauthorizedError(AppError):
     status_code = 401
 
 
+class ForbiddenError(AppError):
+    status_code = 403
+
+
+class NotFoundError(AppError):
+    status_code = 404
+
+
 def register_exception_handlers(app: FastAPI) -> None:
     @app.exception_handler(AppError)
     def handle_app_error(request: Request, error: AppError) -> JSONResponse:
