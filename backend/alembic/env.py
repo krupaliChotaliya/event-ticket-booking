@@ -2,7 +2,7 @@ from alembic import context
 from sqlalchemy import create_engine
 
 from app.core.config import settings
-from app.db.base import Base
+from app.models import Base  # importing models registers their tables
 
 engine = create_engine(settings.database_url)
 
