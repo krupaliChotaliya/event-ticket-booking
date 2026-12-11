@@ -1,6 +1,7 @@
 """Importing this package registers every model's table on Base.metadata."""
 
 from app.db.base import Base
+from app.models.event import Category, Event
 from app.models.user import Role, User
 
-__all__ = ["Base", "Role", "User"]
+__all__ = ["Base", "Category", "Event", "Role", "User"]
