@@ -1,6 +1,7 @@
+from datetime import timedelta
 from decimal import Decimal
 
-from pydantic import AwareDatetime, BaseModel, ConfigDict, Field
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, model_validator
 
 from app.models import Category
 
@@ -13,15 +14,33 @@ class EventIn(BaseModel):
     venue: str = Field(min_length=1, max_length=200)
     category: Category
     starts_at: AwareDatetime
+    ends_at: AwareDatetime | None = None  # defaults to 3 hours after the start
     ticket_price: Decimal = Field(ge=0, max_digits=10, decimal_places=2)
     seats_available: int = Field(ge=0)
+
+    @model_validator(mode="after")
+    def set_or_check_end(self):
+        if self.ends_at is None:
+            self.ends_at = self.starts_at + timedelta(hours=3)
+        elif self.ends_at <= self.starts_at:
+            raise ValueError("ends_at must be after starts_at")
+        return self
 
 
 class EventResponse(EventIn):
     model_config = ConfigDict(from_attributes=True)
 
     id: int
+    organizer_id: int | None
     ticket_price: float
+
+
+class ManagedEventResponse(EventResponse):
+    """An event as the organizer sees it: with its status and booking numbers."""
+
+    status: str  # upcoming, ongoing or completed
+    tickets_booked: int = 0
+    revenue: float = 0
 
 
 class EventFilters(BaseModel):
