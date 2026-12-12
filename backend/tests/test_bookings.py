@@ -2,18 +2,6 @@ from datetime import UTC, datetime, timedelta
 
 import pytest
 
-from app.core.security import create_access_token
-from app.models import User
-
-
-@pytest.fixture
-def other_headers(db):
-    """Create a second user and return their auth headers."""
-    other = User(name="alias", email="alias@example.com", password_hash="x")
-    db.add(other)
-    db.commit()
-    return {"Authorization": f"Bearer {create_access_token(other.id)}"}
-
 
 def book(client, event, headers, tickets=2):
     return client.post(f"/api/events/{event.id}/book", json={"tickets": tickets}, headers=headers)

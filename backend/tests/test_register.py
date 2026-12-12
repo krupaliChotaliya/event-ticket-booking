@@ -50,3 +50,16 @@ def test_register_rejects_blank_name(client):
     response = client.post(URL, json={**NEW_USER, "name": ""})
 
     assert response.status_code == 422
+
+
+def test_register_as_organizer(client):
+    response = client.post(URL, json={**NEW_USER, "role": "organizer"})
+
+    assert response.status_code == 201
+    assert response.json()["role"] == "organizer"
+
+
+def test_register_cannot_create_an_admin(client):
+    response = client.post(URL, json={**NEW_USER, "role": "admin"})
+
+    assert response.status_code == 422

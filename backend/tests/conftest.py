@@ -6,6 +6,7 @@ from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 
+from app.core import mailer
 from app.core.config import settings
 from app.core.security import create_access_token
 from app.db.session import get_db
@@ -61,12 +62,51 @@ def user_headers(user):
     return auth_header(user["id"])
 
 
+def add_user(db, name: str, email: str, role: str = Role.USER) -> User:
+    user = User(name=name, email=email, password_hash="x", role=role, email_verified=True)
+    db.add(user)
+    db.commit()
+    return user
+
+
 @pytest.fixture
 def admin_headers(db):
-    admin = User(name="Admin", email="admin@example.com", password_hash="x", role=Role.ADMIN)
-    db.add(admin)
-    db.commit()
-    return auth_header(admin.id)
+    return auth_header(add_user(db, "Admin", "admin@example.com", Role.ADMIN).id)
+
+
+@pytest.fixture
+def organizer(db):
+    return add_user(db, "Olive", "olive@example.com", Role.ORGANIZER)
+
+
+@pytest.fixture
+def organizer_headers(organizer):
+    return auth_header(organizer.id)
+
+
+@pytest.fixture
+def other_organizer_headers(db):
+    return auth_header(add_user(db, "Omar", "omar@example.com", Role.ORGANIZER).id)
+
+
+@pytest.fixture
+def other_headers(db):
+    """A second, ordinary user."""
+    return auth_header(add_user(db, "Ben", "ben@example.com").id)
+
+
+@pytest.fixture(autouse=True)
+def outbox(monkeypatch):
+    """Collects every email instead of sending it."""
+    sent = []
+    monkeypatch.setattr(mailer, "send_email", lambda to, subject, body: sent.append({"to": to, "subject": subject, "body": body}))
+    return sent
+
+
+@pytest.fixture(autouse=True)
+def no_email_verification(monkeypatch):
+    """Most tests register users and log in straight away; verification tests turn it back on."""
+    monkeypatch.setattr(settings, "email_verification_required", False)
 
 
 def event_fields(**overrides) -> dict:
@@ -87,7 +127,9 @@ def make_event(db):
     """Insert an event straight into the database."""
 
     def make(**overrides) -> Event:
-        event = Event(**event_fields(**overrides))
+        fields = event_fields(**overrides)
+        fields.setdefault("ends_at", fields["starts_at"] + timedelta(hours=3))
+        event = Event(**fields)
         db.add(event)
         db.commit()
         return event
