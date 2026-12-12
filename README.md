@@ -198,6 +198,7 @@ All endpoints except register/login require `Authorization: Bearer <token>`.
 
 **Email notifications** (personal details blurred)
 
+![Verification code email](docs/screenshots/email-verification-code.png)
 ![Booking confirmed email](docs/screenshots/email-booking-confirmed.png)
 ![Booking cancelled email](docs/screenshots/email-booking-cancelled.png)
 
