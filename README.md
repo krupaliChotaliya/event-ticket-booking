@@ -174,7 +174,32 @@ All endpoints except register/login require `Authorization: Bearer <token>`.
 
 ## Screenshots
 
-Stored in `docs/screenshots/`: login/register, email verification, events dashboard, booking, My Bookings, manage page.
+**Sign up and verification**
+
+| Login | Register | Verify email |
+|---|---|---|
+| ![Login](docs/screenshots/login.png) | ![Register](docs/screenshots/register.png) | ![Verify email](docs/screenshots/verify-email.png) |
+
+**Browsing and booking**
+
+| Events | Event list | Book tickets | Booking confirmed |
+|---|---|---|---|
+| ![Events](docs/screenshots/events.png) | ![Event list](docs/screenshots/events-list.png) | ![Booking](docs/screenshots/booking.png) | ![Booking confirmed](docs/screenshots/booking-confirmed.png) |
+
+**My Bookings**
+
+![My bookings](docs/screenshots/my-bookings.png)
+
+**Organizer / admin: manage events**
+
+| Manage events | New event | Edit event |
+|---|---|---|
+| ![Manage](docs/screenshots/manage.png) | ![New event](docs/screenshots/new-event.png) | ![Edit event](docs/screenshots/edit-event.png) |
+
+**Email notifications** (personal details blurred)
+
+![Booking confirmed email](docs/screenshots/email-booking-confirmed.png)
+![Booking cancelled email](docs/screenshots/email-booking-cancelled.png)
 
 ## Test Report
 
