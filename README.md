@@ -12,6 +12,7 @@ Full-stack ticket booking app: a FastAPI + PostgreSQL REST API and a React + Tai
 - [Running Tests](#running-tests)
 - [API Reference](#api-reference)
 - [Design Decisions](#design-decisions)
+- [Security Notes](#security-notes)
 - [Screenshots](#screenshots)
 - [Test Report](#test-report)
 - [My AI Usage](#my-ai-usage)
@@ -19,15 +20,19 @@ Full-stack ticket booking app: a FastAPI + PostgreSQL REST API and a React + Tai
 ## Features
 
 **User**
-- Register / log in (JWT)
+- Register / log in (JWT); new accounts confirm their email with a 6-digit code
 - Browse upcoming events
 - Search by name, venue, category, date range and price range
 - Book tickets: the Book button is disabled if the event is sold out or has started
 - View and cancel own bookings
+- Email on booking confirmed / cancelled, and when a booked event's venue or time changes
+
+**Organizer**
+- Create, update, delete and add seats to their own events
+- Manage page: tickets booked, seats left, revenue and status (upcoming / ongoing / completed) per event
 
 **Admin**
-- Create, update and delete events
-- Add seats to an event
+- Everything an organizer can do, for all events
 
 ## Business Rules
 
@@ -93,11 +98,14 @@ cd backend
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-cp .env.example .env               # DATABASE_URL, TEST_DATABASE_URL, JWT_SECRET
+cp .env.example .env               # DATABASE_URL, TEST_DATABASE_URL, JWT_SECRET_KEY (32+ chars)
 alembic upgrade head
-python -m app.seed                 # creates the admin user
 uvicorn app.main:app --reload      # http://localhost:8000/docs
 ```
+
+**Email:** without `SMTP_HOST` in `.env`, emails (including verification codes) are printed in the backend console. For real email set `SMTP_HOST`, `SMTP_USER`, `SMTP_PASSWORD` (Gmail needs an app password) and `EMAIL_FROM`. Set `EMAIL_VERIFICATION_REQUIRED=false` to skip the code step.
+
+**Admin user:** sign-up only creates attendees and organizers. Register normally, then run `UPDATE users SET role = 'admin' WHERE email = '<email>';`.
 
 ### Frontend
 
@@ -122,14 +130,18 @@ All endpoints except register/login require `Authorization: Bearer <token>`.
 | Method | Endpoint | Access | Description |
 |---|---|---|---|
 | POST | `/api/auth/register` | Public | Register |
-| POST | `/api/auth/login` | Public | Log in, returns JWT |
+| POST | `/api/auth/login` | Public | Log in, returns JWT (403 until email is verified) |
+| POST | `/api/auth/verify-email` | Public | Check the emailed code, returns JWT |
+| POST | `/api/auth/resend-code` | Public | New code (max once per minute) |
+| GET | `/api/auth/me` | User | Current user |
 | GET | `/api/events` | User | Upcoming events |
 | GET | `/api/events/search` | User | Filter by `name`, `venue`, `category`, `date_from`, `date_to`, `min_price`, `max_price` |
-| POST | `/api/events` | Admin | Create event |
-| PUT | `/api/events/{id}` | Admin | Update event |
-| DELETE | `/api/events/{id}` | Admin | Delete event |
+| GET | `/api/events/managed` | Organizer | Own events (all for admin) with status, tickets booked, revenue |
+| POST | `/api/events` | Organizer | Create event |
+| PUT | `/api/events/{id}` | Organizer (own) | Update event |
+| DELETE | `/api/events/{id}` | Organizer (own) | Delete event |
 | POST | `/api/events/{id}/book` | User | Book tickets: `{ "tickets": 2 }` |
-| POST | `/api/events/{id}/add-seats` | Admin | Add seats: `{ "seats": 50 }` |
+| POST | `/api/events/{id}/add-seats` | Organizer (own) | Add seats: `{ "seats": 50 }` |
 | GET | `/api/bookings/me` | User | Current user's bookings |
 | POST | `/api/bookings/{id}/cancel` | Owner | Cancel booking |
 
@@ -142,9 +154,27 @@ All endpoints except register/login require `Authorization: Bearer <token>`.
 - **Transactional cancel:** status change and seat return happen in one transaction.
 - **Separate test database:** tests run against real PostgreSQL, not mocks or SQLite.
 
+## Security Notes
+
+**Checked:** `bandit` (backend code), `pip-audit` (Python packages), `npm audit`, axe accessibility scans in the frontend tests. Production dependencies have no known vulnerabilities; the three `npm audit` findings are in dev-only test tooling.
+
+**In place**
+- Passwords hashed with bcrypt (max 72 chars); JWT secret must be 32+ characters.
+- Sign-up cannot create admins; organizer/admin routes check role and ownership on the server.
+- Verification codes are hashed, expire in 10 minutes, lock after 5 wrong tries, and can be resent once a minute.
+- Login, resend and verify errors never reveal whether an email exists.
+- SQL goes through SQLAlchemy (no string-built queries); input is validated with Pydantic.
+- Security headers (`nosniff`, `X-Frame-Options`, `Referrer-Policy`) and CORS limited to the frontend origin.
+- Mail-server failures are logged and never break a request.
+
+**Known limits**
+- No login rate limiting (needs shared state, e.g. Redis); add it before production.
+- The JWT is kept in `localStorage`, so an XSS bug would expose it; httpOnly cookies are the safer option.
+- Registering with a taken email returns `409`, which reveals that the email exists (kept for clearer UX).
+
 ## Screenshots
 
-Stored in `docs/screenshots/`: login/register, events dashboard, booking, My Bookings, admin panel.
+Stored in `docs/screenshots/`: login/register, email verification, events dashboard, booking, My Bookings, manage page.
 
 ## Test Report
 
