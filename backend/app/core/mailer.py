@@ -1,7 +1,10 @@
+import logging
 import smtplib
 from email.message import EmailMessage
 
 from app.core.config import settings
+
+logger = logging.getLogger(__name__)
 
 
 def deliver(to: str, subject: str, body: str) -> None:
@@ -22,4 +25,8 @@ def deliver(to: str, subject: str, body: str) -> None:
 
 
 def send_email(to: str, subject: str, body: str) -> None:
-    deliver(to, subject, body)
+    """Deliver an email; a mail-server problem is logged, not raised, so it cannot break a request."""
+    try:
+        deliver(to, subject, body)
+    except Exception as error:
+        logger.error("Could not send email to %s: %s", to, error)

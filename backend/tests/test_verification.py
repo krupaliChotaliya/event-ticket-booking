@@ -90,8 +90,10 @@ def test_code_is_locked_after_too_many_wrong_attempts(client, outbox):
     assert response.json()["detail"] == "Too many wrong attempts. Request a new code."
 
 
-def test_resend_sends_a_fresh_working_code(client, outbox):
+def test_resend_sends_a_fresh_working_code(client, db, outbox):
     register(client)
+    db.scalar(select(User).where(User.email == NEW_USER["email"])).code_expires_at -= timedelta(minutes=2)
+    db.commit()
 
     client.post("/api/auth/resend-code", json={"email": NEW_USER["email"]})
 

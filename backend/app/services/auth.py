@@ -14,6 +14,7 @@ from app.services import notifications
 from app.services.notifications import CODE_MINUTES
 
 MAX_CODE_ATTEMPTS = 5
+RESEND_COOLDOWN = timedelta(seconds=60)
 
 
 def register(db: Session, data: RegisterRequest, background: BackgroundTasks) -> User:
@@ -46,7 +47,7 @@ def login(db: Session, data: LoginRequest) -> str:
 
 def verify_email(db: Session, data: VerifyEmailRequest) -> str:
     """Check the emailed code. On success the user is verified and gets an access token."""
-    user = _find_by_email(db, data.email)
+    user = db.scalar(select(User).where(User.email == data.email).with_for_update())  # lock: no parallel guesses
     if user is None or user.email_verified or user.code_hash is None:
         raise AppError("Invalid or expired code")
     if user.code_attempts >= MAX_CODE_ATTEMPTS:
@@ -66,9 +67,17 @@ def verify_email(db: Session, data: VerifyEmailRequest) -> str:
 def resend_code(db: Session, email: str, background: BackgroundTasks) -> None:
     """Send a fresh code. Does nothing for unknown or already verified emails (so none are revealed)."""
     user = _find_by_email(db, email)
-    if user and not user.email_verified:
+    if user and not user.email_verified and _cooldown_over(user):
         _issue_code(user, background)
         db.commit()
+
+
+def _cooldown_over(user: User) -> bool:
+    """A code lives CODE_MINUTES, so its send time is its expiry minus that."""
+    if user.code_expires_at is None:
+        return True
+    sent_at = user.code_expires_at - timedelta(minutes=CODE_MINUTES)
+    return datetime.now(UTC) - sent_at >= RESEND_COOLDOWN
 
 
 def _issue_code(user: User, background: BackgroundTasks) -> None:
