@@ -21,6 +21,7 @@ function renderPage(mode) {
         <Routes>
           <Route path="/auth" element={<AuthPage mode={mode} />} />
           <Route path="/" element={<p>Home</p>} />
+          <Route path="/verify" element={<p>Verify page</p>} />
         </Routes>
       </AuthProvider>
     </MemoryRouter>,
@@ -58,8 +59,8 @@ it('shows the server error when login fails', async () => {
   expect(await screen.findByRole('alert')).toHaveTextContent('Invalid email or password')
 })
 
-it('registers a new user and logs them in', async () => {
-  api.mockResolvedValueOnce(ada).mockResolvedValueOnce({ access_token: 'tok' }).mockResolvedValueOnce(ada)
+it('registers a new user and logs them in when no email check is needed', async () => {
+  api.mockResolvedValueOnce({ ...ada, email_verified: true }).mockResolvedValueOnce({ access_token: 'tok' }).mockResolvedValueOnce(ada)
   renderPage('register')
 
   await fill('Name', 'Ada')
@@ -70,6 +71,31 @@ it('registers a new user and logs them in', async () => {
   expect(await screen.findByText('Home')).toBeInTheDocument()
   expect(api).toHaveBeenNthCalledWith(1, '/auth/register', {
     method: 'POST',
-    body: { name: 'Ada', email: 'ada@example.com', password: 'secret123' },
+    body: { name: 'Ada', email: 'ada@example.com', password: 'secret123', role: 'user' },
   })
+})
+
+it('sends a new organizer to enter the emailed code', async () => {
+  api.mockResolvedValueOnce({ ...ada, role: 'organizer', email_verified: false })
+  renderPage('register')
+
+  await fill('Name', 'Ada')
+  await fill('Email', 'ada@example.com')
+  await fill('Password', 'secret123')
+  await userEvent.click(screen.getByLabelText(/Organizer/))
+  await userEvent.click(screen.getByRole('button', { name: 'Sign up' }))
+
+  expect(await screen.findByText('Verify page')).toBeInTheDocument()
+  expect(api).toHaveBeenCalledWith('/auth/register', expect.objectContaining({ body: expect.objectContaining({ role: 'organizer' }) }))
+})
+
+it('sends an unverified user who logs in to the code page', async () => {
+  api.mockRejectedValueOnce(new Error('Email not verified'))
+  renderPage('login')
+
+  await fill('Email', 'ada@example.com')
+  await fill('Password', 'secret123')
+  await userEvent.click(screen.getByRole('button', { name: 'Log in' }))
+
+  expect(await screen.findByText('Verify page')).toBeInTheDocument()
 })
