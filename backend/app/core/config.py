@@ -11,6 +11,7 @@ class Settings(BaseSettings):
 
     jwt_secret_key: str
     access_token_expire_minutes: int = 60
+    frontend_url: str = "http://localhost:5173"
 
 
 settings = Settings()
