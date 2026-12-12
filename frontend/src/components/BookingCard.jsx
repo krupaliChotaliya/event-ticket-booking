@@ -9,13 +9,13 @@ const STATUS_STYLE = {
 /** One booking. The Cancel button only shows while cancelling is still allowed. */
 export default function BookingCard({ booking, onCancel }) {
   const { event } = booking
-  const { icon, gradient } = CATEGORIES[event.category]
+  const { icon, mesh } = CATEGORIES[event.category]
   const cancelled = booking.status === 'cancelled'
   const canCancel = !cancelled && !hasStarted(event)
 
   return (
     <article aria-label={event.name} className={`card flex flex-col overflow-hidden sm:flex-row ${cancelled ? 'opacity-70' : ''}`}>
-      <div className={`flex items-center justify-center bg-gradient-to-br ${gradient} p-4 text-4xl sm:w-28`}>{icon}</div>
+      <div className="flex items-center justify-center p-4 text-4xl sm:w-28" style={{ background: mesh }}>{icon}</div>
 
       <div className="flex flex-1 flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-1">
