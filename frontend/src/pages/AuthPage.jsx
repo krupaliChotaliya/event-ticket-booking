@@ -2,17 +2,9 @@ import { useState } from 'react'
 import { Link, Navigate } from 'react-router-dom'
 import { useAuth } from '../AuthContext'
 import Brand from '../components/Brand'
+import Field from '../components/Field'
 
 const perks = ['Instant booking confirmation', 'Cancel anytime before the event', 'Live seat counts, never oversold']
-
-function Field({ label, ...props }) {
-  return (
-    <label className="block text-sm font-medium text-slate-700">
-      {label}
-      <input required {...props} className="input" />
-    </label>
-  )
-}
 
 /** Decorative sample ticket for the hero panel. */
 function TicketPreview() {
