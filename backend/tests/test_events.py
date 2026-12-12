@@ -15,6 +15,7 @@ def codes(response) -> list[str]:
 # ---------- create ----------
 
 def test_admin_creates_event(client, admin_headers, event_json):
+    """Admin should be able to create an event."""
     response = client.post(URL, json=event_json, headers=admin_headers)
 
     assert response.status_code == 201
@@ -25,16 +26,19 @@ def test_admin_creates_event(client, admin_headers, event_json):
 
 
 def test_user_cannot_create_event(client, user_headers, event_json):
+    """Users should not be able to create events."""
     response = client.post(URL, json=event_json, headers=user_headers)
 
     assert response.status_code == 403
 
 
 def test_create_event_requires_login(client, event_json):
+    """Creating an event should require authentication."""
     assert client.post(URL, json=event_json).status_code == 401
 
 
 def test_create_rejects_duplicate_code(client, admin_headers, event_json):
+    """Creating an event with a duplicate code should be rejected."""
     client.post(URL, json=event_json, headers=admin_headers)
 
     response = client.post(URL, json=event_json, headers=admin_headers)
@@ -53,6 +57,7 @@ def test_create_rejects_duplicate_code(client, admin_headers, event_json):
     ],
 )
 def test_create_rejects_invalid_data(client, admin_headers, event_json, invalid):
+    """Creating an event with invalid data should be rejected."""
     response = client.post(URL, json={**event_json, **invalid}, headers=admin_headers)
 
     assert response.status_code == 422
@@ -62,6 +67,7 @@ def test_create_rejects_invalid_data(client, admin_headers, event_json, invalid)
 
 @pytest.fixture
 def events(make_event):
+    """Fixture to create multiple events for testing."""
     make_event(code="EV1", name="Rock Night", venue="Arena", category="concert",
                ticket_price=500, starts_at=NOW + timedelta(days=5))
     make_event(code="EV2", name="Tech Summit", venue="Convention Hall", category="conference",
@@ -71,6 +77,7 @@ def events(make_event):
 
 
 def test_list_shows_upcoming_events_by_date(client, user_headers, make_event):
+    """Listing events should show upcoming events sorted by date."""
     make_event(code="LATE", starts_at=NOW + timedelta(days=10))
     make_event(code="SOON", starts_at=NOW + timedelta(days=2))
     make_event(code="PAST", starts_at=NOW - timedelta(days=1))
@@ -81,6 +88,7 @@ def test_list_shows_upcoming_events_by_date(client, user_headers, make_event):
 
 
 def test_list_requires_login(client):
+    """Listing events should require authentication."""
     assert client.get("/api/events").status_code == 401
 
 
@@ -98,6 +106,7 @@ def test_list_requires_login(client):
     ],
 )
 def test_search_filters_events(client, user_headers, events, params, expected):
+    """Search should filter events based on the provided parameters."""
     response = client.get("/api/events/search", params=params, headers=user_headers)
 
     assert codes(response) == expected
@@ -106,6 +115,7 @@ def test_search_filters_events(client, user_headers, events, params, expected):
 # ---------- update and delete ----------
 
 def test_admin_updates_event(client, admin_headers, make_event, event_json):
+    """Admin should be able to update an event."""
     event = make_event()
 
     response = client.put(
@@ -117,6 +127,7 @@ def test_admin_updates_event(client, admin_headers, make_event, event_json):
 
 
 def test_update_rejects_code_of_another_event(client, admin_headers, make_event, event_json):
+    """Updating an event with a code that already exists should be rejected."""
     make_event(code="EV2")
     event = make_event(code="EV1")
 
@@ -126,16 +137,19 @@ def test_update_rejects_code_of_another_event(client, admin_headers, make_event,
 
 
 def test_update_missing_event_returns_404(client, admin_headers, event_json):
+    """Updating a non-existent event should return a 404."""
     assert client.put("/api/events/999", json=event_json, headers=admin_headers).status_code == 404
 
 
 def test_user_cannot_update_event(client, user_headers, make_event, event_json):
+    """Users should not be able to update an event."""
     event = make_event()
 
     assert client.put(f"/api/events/{event.id}", json=event_json, headers=user_headers).status_code == 403
 
 
 def test_admin_deletes_event(client, db, admin_headers, make_event):
+    """Admin should be able to delete an event."""
     event = make_event()
 
     response = client.delete(f"/api/events/{event.id}", headers=admin_headers)
@@ -145,10 +159,12 @@ def test_admin_deletes_event(client, db, admin_headers, make_event):
 
 
 def test_delete_missing_event_returns_404(client, admin_headers):
+    """Deleting a non-existent event should return a 404."""
     assert client.delete("/api/events/999", headers=admin_headers).status_code == 404
 
 
 def test_user_cannot_delete_event(client, user_headers, make_event):
+    """Users should not be able to delete an event."""
     event = make_event()
 
     assert client.delete(f"/api/events/{event.id}", headers=user_headers).status_code == 403
@@ -157,6 +173,7 @@ def test_user_cannot_delete_event(client, user_headers, make_event):
 # ---------- add seats ----------
 
 def test_admin_adds_seats(client, admin_headers, make_event):
+    """Admin should be able to add seats to an event."""
     event = make_event(seats_available=100)
 
     response = client.post(f"/api/events/{event.id}/add-seats", json={"seats": 50}, headers=admin_headers)
@@ -167,6 +184,7 @@ def test_admin_adds_seats(client, admin_headers, make_event):
 
 @pytest.mark.parametrize("seats", [0, -5, 1.5, "abc"])
 def test_add_seats_rejects_invalid_number(client, admin_headers, make_event, seats):
+    """Adding an invalid number of seats should be rejected."""
     event = make_event(seats_available=100)
 
     response = client.post(f"/api/events/{event.id}/add-seats", json={"seats": seats}, headers=admin_headers)
@@ -175,10 +193,23 @@ def test_add_seats_rejects_invalid_number(client, admin_headers, make_event, sea
 
 
 def test_add_seats_to_missing_event_returns_404(client, admin_headers):
+    """Adding seats to a non-existent event should return a 404."""
     assert client.post("/api/events/999/add-seats", json={"seats": 5}, headers=admin_headers).status_code == 404
 
 
 def test_user_cannot_add_seats(client, user_headers, make_event):
+    """Users should not be able to add seats to an event."""
     event = make_event()
 
     assert client.post(f"/api/events/{event.id}/add-seats", json={"seats": 5}, headers=user_headers).status_code == 403
+
+
+def test_delete_rejects_event_with_bookings(client, admin_headers, user_headers, make_event):
+    """Deleting an event with existing bookings should be rejected."""
+    event = make_event()
+    client.post(f"/api/events/{event.id}/book", json={"tickets": 1}, headers=user_headers)
+
+    response = client.delete(f"/api/events/{event.id}", headers=admin_headers)
+
+    assert response.status_code == 409
+    assert response.json()["detail"] == "Event has bookings"
