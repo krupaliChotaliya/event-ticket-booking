@@ -4,7 +4,7 @@ from email.message import EmailMessage
 from app.core.config import settings
 
 
-def send_email(to: str, subject: str, body: str) -> None:
+def deliver(to: str, subject: str, body: str) -> None:
     """Send an email through SMTP. Without SMTP settings, print it so it can be read in development."""
     if not settings.smtp_host:
         print(f"\n--- EMAIL to {to} ---\nSubject: {subject}\n\n{body}\n---", flush=True)
@@ -19,3 +19,7 @@ def send_email(to: str, subject: str, body: str) -> None:
         server.starttls()
         server.login(settings.smtp_user, settings.smtp_password)
         server.send_message(message)
+
+
+def send_email(to: str, subject: str, body: str) -> None:
+    deliver(to, subject, body)

@@ -99,7 +99,7 @@ def other_headers(db):
 def outbox(monkeypatch):
     """Collects every email instead of sending it."""
     sent = []
-    monkeypatch.setattr(mailer, "send_email", lambda to, subject, body: sent.append({"to": to, "subject": subject, "body": body}))
+    monkeypatch.setattr(mailer, "deliver", lambda to, subject, body: sent.append({"to": to, "subject": subject, "body": body}))
     return sent
 
 
