@@ -19,7 +19,7 @@ export default function Navbar() {
             <>
               <NavLink to="/" end className={linkClass}>Events</NavLink>
               <NavLink to="/bookings" className={linkClass}>My Bookings</NavLink>
-              {user.role === 'admin' && <NavLink to="/admin" className={linkClass}>Admin</NavLink>}
+              {user.role !== 'user' && <NavLink to="/manage" className={linkClass}>Manage</NavLink>}
               <span
                 title={user.email}
                 className="mx-1 grid h-9 w-9 place-items-center rounded-full bg-gradient-to-br from-indigo-500 to-fuchsia-500 text-sm font-bold text-white"

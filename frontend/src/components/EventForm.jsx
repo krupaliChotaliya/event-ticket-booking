@@ -24,6 +24,7 @@ export default function EventForm({ event, onClose, onSaved }) {
     const body = {
       ...form,
       starts_at: new Date(form.starts_at).toISOString(),
+      ends_at: form.ends_at ? new Date(form.ends_at).toISOString() : null, // empty: the server uses start + 3 hours
       ticket_price: Number(form.ticket_price),
       seats_available: Number(form.seats_available),
     }
@@ -53,7 +54,10 @@ export default function EventForm({ event, onClose, onSaved }) {
         </div>
         <Field label="Name" name="name" defaultValue={event?.name} />
         <Field label="Venue" name="venue" defaultValue={event?.venue} />
-        <Field label="Date and time" name="starts_at" type="datetime-local" defaultValue={event && toLocalInput(event.starts_at)} />
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Field label="Starts at" name="starts_at" type="datetime-local" defaultValue={event && toLocalInput(event.starts_at)} />
+          <Field label="Ends at (optional)" name="ends_at" type="datetime-local" required={false} defaultValue={event && toLocalInput(event.ends_at)} />
+        </div>
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label="Ticket price (₹)" name="ticket_price" type="number" min="0" step="0.01" defaultValue={event?.ticket_price} />
           <Field label="Seats available" name="seats_available" type="number" min="0" defaultValue={event?.seats_available} />
