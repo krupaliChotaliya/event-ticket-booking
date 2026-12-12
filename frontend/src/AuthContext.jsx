@@ -18,15 +18,26 @@ export function AuthProvider({ children }) {
       .finally(() => setLoading(false))
   }, [])
 
-  async function login(email, password) {
-    const { access_token } = await api('/auth/login', { method: 'POST', body: { email, password } })
-    localStorage.setItem('token', access_token)
+  async function startSession(token) {
+    localStorage.setItem('token', token)
     setUser(await api('/auth/me'))
   }
 
-  async function register(name, email, password) {
-    await api('/auth/register', { method: 'POST', body: { name, email, password } })
-    await login(email, password)
+  async function login(email, password) {
+    const { access_token } = await api('/auth/login', { method: 'POST', body: { email, password } })
+    await startSession(access_token)
+  }
+
+  /** Creates the account. If no email check is needed the user is logged in too. Returns the new user. */
+  async function register(name, email, password, role) {
+    const created = await api('/auth/register', { method: 'POST', body: { name, email, password, role } })
+    if (created.email_verified) await login(email, password)
+    return created
+  }
+
+  async function verifyEmail(email, code) {
+    const { access_token } = await api('/auth/verify-email', { method: 'POST', body: { email, code } })
+    await startSession(access_token)
   }
 
   function logout() {
@@ -34,5 +45,5 @@ export function AuthProvider({ children }) {
     setUser(null)
   }
 
-  return <AuthContext.Provider value={{ user, loading, login, register, logout }}>{children}</AuthContext.Provider>
+  return <AuthContext.Provider value={{ user, loading, login, register, verifyEmail, logout }}>{children}</AuthContext.Provider>
 }

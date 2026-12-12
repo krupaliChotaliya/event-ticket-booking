@@ -29,7 +29,8 @@ def get_current_user(
 CurrentUser = Annotated[User, Depends(get_current_user)]
 
 
-def require_admin(user: CurrentUser) -> User:
-    if user.role != Role.ADMIN:
-        raise ForbiddenError("Admin access required")
+def require_organizer(user: CurrentUser) -> User:
+    """Admins and organizers may manage events."""
+    if user.role not in (Role.ADMIN, Role.ORGANIZER):
+        raise ForbiddenError("Organizer access required")
     return user

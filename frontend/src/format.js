@@ -17,4 +17,7 @@ export const formatDate = (iso) =>
     minute: '2-digit',
   })
 
+export const formatTime = (iso) =>
+  new Date(iso).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' })
+
 export const hasStarted = (event) => new Date(event.starts_at) <= new Date()

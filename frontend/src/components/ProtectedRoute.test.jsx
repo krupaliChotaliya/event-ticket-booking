@@ -11,7 +11,7 @@ beforeEach(() => {
   localStorage.clear()
 })
 
-function renderSecret({ admin = false, role } = {}) {
+function renderSecret({ roles, role } = {}) {
   if (role) {
     localStorage.setItem('token', 'tok')
     api.mockResolvedValue({ id: 1, name: 'Ada', role })
@@ -20,7 +20,7 @@ function renderSecret({ admin = false, role } = {}) {
     <MemoryRouter initialEntries={['/secret']}>
       <AuthProvider>
         <Routes>
-          <Route path="/secret" element={<ProtectedRoute admin={admin}><p>Secret</p></ProtectedRoute>} />
+          <Route path="/secret" element={<ProtectedRoute roles={roles}><p>Secret</p></ProtectedRoute>} />
           <Route path="/login" element={<p>Login page</p>} />
           <Route path="/" element={<p>Home</p>} />
         </Routes>
@@ -41,14 +41,14 @@ it('shows the page to a logged-in user', async () => {
   expect(await screen.findByText('Secret')).toBeInTheDocument()
 })
 
-it('keeps non-admins out of admin pages', async () => {
-  renderSecret({ admin: true, role: 'user' })
+it('keeps users without the right role out', async () => {
+  renderSecret({ roles: ['admin', 'organizer'], role: 'user' })
 
   expect(await screen.findByText('Home')).toBeInTheDocument()
 })
 
-it('lets admins into admin pages', async () => {
-  renderSecret({ admin: true, role: 'admin' })
+it('lets users with an allowed role in', async () => {
+  renderSecret({ roles: ['admin', 'organizer'], role: 'organizer' })
 
   expect(await screen.findByText('Secret')).toBeInTheDocument()
 })

@@ -213,3 +213,44 @@ def test_delete_rejects_event_with_bookings(client, admin_headers, user_headers,
 
     assert response.status_code == 409
     assert response.json()["detail"] == "Event has bookings"
+
+
+# ---------- organizers ----------
+
+
+def test_organizer_creates_an_event_they_own(client, organizer, organizer_headers, event_json):
+    response = client.post(URL, json=event_json, headers=organizer_headers)
+
+    assert response.status_code == 201
+    assert response.json()["organizer_id"] == organizer.id
+
+
+def test_organizer_manages_their_own_event(client, organizer, organizer_headers, make_event, event_json):
+    event = make_event(organizer_id=organizer.id)
+
+    updated = client.put(f"{URL}/{event.id}", json={**event_json, "name": "Renamed"}, headers=organizer_headers)
+    seats = client.post(f"{URL}/{event.id}/add-seats", json={"seats": 5}, headers=organizer_headers)
+    deleted = client.delete(f"{URL}/{event.id}", headers=organizer_headers)
+
+    assert (updated.status_code, seats.status_code, deleted.status_code) == (200, 200, 204)
+
+
+def test_organizer_cannot_manage_another_organizers_event(
+    client, organizer, other_organizer_headers, make_event, event_json
+):
+    event = make_event(organizer_id=organizer.id)
+    headers = other_organizer_headers
+
+    updated = client.put(f"{URL}/{event.id}", json=event_json, headers=headers)
+    seats = client.post(f"{URL}/{event.id}/add-seats", json={"seats": 5}, headers=headers)
+    deleted = client.delete(f"{URL}/{event.id}", headers=headers)
+
+    assert (updated.status_code, seats.status_code, deleted.status_code) == (403, 403, 403)
+
+
+def test_admin_manages_any_event(client, organizer, admin_headers, make_event, event_json):
+    event = make_event(organizer_id=organizer.id)
+
+    response = client.put(f"{URL}/{event.id}", json={**event_json, "name": "Admin edit"}, headers=admin_headers)
+
+    assert response.status_code == 200

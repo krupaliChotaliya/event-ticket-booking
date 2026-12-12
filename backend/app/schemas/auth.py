@@ -1,4 +1,4 @@
-from typing import Annotated
+from typing import Annotated, Literal
 
 from pydantic import AfterValidator, BaseModel, ConfigDict, EmailStr, Field
 
@@ -10,6 +10,7 @@ class RegisterRequest(BaseModel):
     name: str = Field(min_length=1, max_length=100)
     email: Email
     password: str = Field(min_length=8, max_length=72)
+    role: Literal["user", "organizer"] = "user"  # nobody can sign up as admin
 
 
 class UserResponse(BaseModel):
@@ -19,6 +20,7 @@ class UserResponse(BaseModel):
     name: str
     email: str
     role: str
+    email_verified: bool
 
 
 class LoginRequest(BaseModel):
@@ -29,3 +31,12 @@ class LoginRequest(BaseModel):
 class TokenResponse(BaseModel):
     access_token: str
     token_type: str = "bearer"
+
+
+class VerifyEmailRequest(BaseModel):
+    email: Email
+    code: str = Field(min_length=6, max_length=6)
+
+
+class ResendCodeRequest(BaseModel):
+    email: Email
