@@ -26,7 +26,7 @@ export default function AuthLayout({ children }) {
         <div className="absolute -left-24 -top-24 h-96 w-96 rounded-full bg-indigo-600/40 blur-3xl" />
         <div className="absolute -bottom-32 -right-16 h-96 w-96 rounded-full bg-fuchsia-500/30 blur-3xl" />
         <div className="relative space-y-6">
-          <h1 className="text-5xl font-extrabold leading-tight tracking-tight">Your next unforgettable night starts here.</h1>
+          <h1 className="text-5xl font-extrabold leading-tight tracking-tight">Book the moments worth showing up for.</h1>
           <p className="text-lg text-slate-300">Concerts, conferences, sports and theatre. Book in seconds.</p>
           <ul className="space-y-2 text-slate-200">
             {perks.map((perk) => (
