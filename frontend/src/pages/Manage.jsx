@@ -45,7 +45,7 @@ function Bookings({ event }) {
         {' · '}
         <span className={event.seats_available === 0 ? 'font-semibold text-red-600' : 'text-slate-500'}>{event.seats_available} left</span>
       </p>
-      <div className="h-1.5 rounded-full bg-slate-100">
+      <div role="progressbar" aria-label={`Seats sold for ${event.name}`} aria-valuenow={percent} aria-valuemin={0} aria-valuemax={100} className="h-1.5 rounded-full bg-slate-100">
         <div className="h-1.5 rounded-full bg-gradient-to-r from-indigo-500 to-fuchsia-500" style={{ width: `${percent}%` }} />
       </div>
     </div>
@@ -97,6 +97,7 @@ export default function Manage() {
               <button
                 key={status}
                 onClick={() => setFilter(status)}
+                aria-pressed={filter === status}
                 className={`rounded-full px-4 py-1.5 text-sm font-medium capitalize transition ${
                   filter === status ? 'bg-indigo-600 text-white shadow' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                 }`}

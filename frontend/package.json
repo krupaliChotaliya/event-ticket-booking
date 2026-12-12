@@ -21,6 +21,7 @@
     "jsdom": "^26.1.0",
     "tailwindcss": "^4.3.5",
     "vite": "^6.4.6",
-    "vitest": "^3.2.7"
+    "vitest": "^3.2.7",
+    "vitest-axe": "^0.1.0"
   }
 }

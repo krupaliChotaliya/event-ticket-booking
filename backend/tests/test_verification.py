@@ -90,8 +90,10 @@ def test_code_is_locked_after_too_many_wrong_attempts(client, outbox):
     assert response.json()["detail"] == "Too many wrong attempts. Request a new code."
 
 
-def test_resend_sends_a_fresh_working_code(client, outbox):
+def test_resend_sends_a_fresh_working_code(client, db, outbox):
     register(client)
+    db.scalar(select(User).where(User.email == NEW_USER["email"])).code_expires_at -= timedelta(minutes=2)
+    db.commit()
 
     client.post("/api/auth/resend-code", json={"email": NEW_USER["email"]})
 
@@ -113,3 +115,51 @@ def test_registration_skips_verification_when_turned_off(client, outbox, monkeyp
 
     assert response.json()["email_verified"] is True
     assert outbox == []
+
+
+# ---------- hardening ----------
+
+def resend(client):
+    return client.post("/api/auth/resend-code", json={"email": NEW_USER["email"]})
+
+
+def test_resend_is_throttled_right_after_a_code_was_sent(client, outbox):
+    register(client)
+
+    response = resend(client)
+
+    assert response.status_code == 200
+    assert len(outbox) == 1
+
+
+def test_resend_works_again_after_the_cooldown(client, db, outbox):
+    register(client)
+    user = db.scalar(select(User).where(User.email == NEW_USER["email"]))
+    user.code_expires_at -= timedelta(minutes=2)
+    db.commit()
+
+    resend(client)
+
+    assert len(outbox) == 2
+
+
+def test_a_code_cannot_be_used_twice(client, outbox):
+    register(client)
+    code = last_code(outbox)
+    verify(client, code)
+
+    assert verify(client, code).status_code == 400
+
+
+def test_verifying_an_unknown_email_gives_the_same_error(client):
+    response = client.post(VERIFY, json={"email": "nobody@example.com", "code": "123456"})
+
+    assert response.status_code == 400
+    assert response.json()["detail"] == "Invalid or expired code"
+
+
+@pytest.mark.parametrize("code", ["12345", "1234567", "abcdef", "12 456"])
+def test_malformed_codes_are_rejected(client, code):
+    register(client)
+
+    assert verify(client, code).status_code == 422

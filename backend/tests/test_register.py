@@ -63,3 +63,18 @@ def test_register_cannot_create_an_admin(client):
     response = client.post(URL, json={**NEW_USER, "role": "admin"})
 
     assert response.status_code == 422
+
+
+def test_register_rejects_same_email_in_other_case(client, user):
+    response = client.post(URL, json={**NEW_USER, "email": "ASHA@Example.com"})
+
+    assert response.status_code == 409
+
+
+def test_register_rejects_password_longer_than_bcrypt_limit(client):
+    assert client.post(URL, json={**NEW_USER, "password": "x" * 73}).status_code == 422
+
+
+def test_register_accepts_the_shortest_and_longest_password(client):
+    assert client.post(URL, json={**NEW_USER, "password": "x" * 8}).status_code == 201
+    assert client.post(URL, json={**NEW_USER, "name": "B", "email": "b@example.com", "password": "x" * 72}).status_code == 201

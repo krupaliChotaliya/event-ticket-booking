@@ -1,10 +1,13 @@
+import logging
 import smtplib
 from email.message import EmailMessage
 
 from app.core.config import settings
 
+logger = logging.getLogger(__name__)
 
-def send_email(to: str, subject: str, body: str) -> None:
+
+def deliver(to: str, subject: str, body: str) -> None:
     """Send an email through SMTP. Without SMTP settings, print it so it can be read in development."""
     if not settings.smtp_host:
         print(f"\n--- EMAIL to {to} ---\nSubject: {subject}\n\n{body}\n---", flush=True)
@@ -19,3 +22,11 @@ def send_email(to: str, subject: str, body: str) -> None:
         server.starttls()
         server.login(settings.smtp_user, settings.smtp_password)
         server.send_message(message)
+
+
+def send_email(to: str, subject: str, body: str) -> None:
+    """Deliver an email; a mail-server problem is logged, not raised, so it cannot break a request."""
+    try:
+        deliver(to, subject, body)
+    except Exception as error:
+        logger.error("Could not send email to %s: %s", to, error)
