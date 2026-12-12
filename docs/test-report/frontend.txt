@@ -1,0 +1,124 @@
+
+ RUN  v3.2.7 D:/Projects/event-ticket-booking/frontend
+      Coverage enabled with v8
+
+ ✓ src/components/ProtectedRoute.test.jsx (4 tests) 165ms
+ ✓ src/pages/VerifyEmail.test.jsx (4 tests) 831ms
+   ✓ verifies the code, logs the user in and opens the home page  494ms
+ ✓ src/pages/MyBookings.test.jsx (6 tests) 925ms
+   ✓ lists the bookings with tickets, total and status  317ms
+stderr | src/a11y.test.jsx > login page has no accessibility violations
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (D:\Projects\event-ticket-booking\frontend\node_modules\jsdom\lib\jsdom\browser\not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (D:\Projects\event-ticket-booking\frontend\node_modules\jsdom\lib\jsdom\living\nodes\HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (D:\Projects\event-ticket-booking\frontend\node_modules\jsdom\lib\jsdom\living\generated\HTMLCanvasElement.js:131:58)
+    at D:\Projects\event-ticket-booking\frontend\node_modules\axe-core\axe.js:21334:49
+    at Object.get (D:\Projects\event-ticket-booking\frontend\node_modules\axe-core\axe.js:15329:23)
+    at _isIconLigature (D:\Projects\event-ticket-booking\frontend\node_modules\axe-core\axe.js:21333:41)
+    at D:\Projects\event-ticket-booking\frontend\node_modules\axe-core\axe.js:33295:54
+    at Array.some (<anonymous>)
+    at hasRealTextChildren (D:\Projects\event-ticket-booking\frontend\node_modules\axe-core\axe.js:33294:35)
+    at Rule.colorContrastMatches [as matches] (D:\Projects\event-ticket-booking\frontend\node_modules\axe-core\axe.js:33256:12) undefined
+
+stderr | src/a11y.test.jsx > register page has no accessibility violations
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (D:\Projects\event-ticket-booking\frontend\node_modules\jsdom\lib\jsdom\browser\not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (D:\Projects\event-ticket-booking\frontend\node_modules\jsdom\lib\jsdom\living\nodes\HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (D:\Projects\event-ticket-booking\frontend\node_modules\jsdom\lib\jsdom\living\generated\HTMLCanvasElement.js:131:58)
+    at D:\Projects\event-ticket-booking\frontend\node_modules\axe-core\axe.js:21334:49
+    at Object.get (D:\Projects\event-ticket-booking\frontend\node_modules\axe-core\axe.js:15329:23)
+    at _isIconLigature (D:\Projects\event-ticket-booking\frontend\node_modules\axe-core\axe.js:21333:41)
+    at D:\Projects\event-ticket-booking\frontend\node_modules\axe-core\axe.js:33295:54
+    at Array.some (<anonymous>)
+    at hasRealTextChildren (D:\Projects\event-ticket-booking\frontend\node_modules\axe-core\axe.js:33294:35)
+    at Rule.colorContrastMatches [as matches] (D:\Projects\event-ticket-booking\frontend\node_modules\axe-core\axe.js:33256:12) undefined
+
+stderr | src/a11y.test.jsx > verify page has no accessibility violations
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (D:\Projects\event-ticket-booking\frontend\node_modules\jsdom\lib\jsdom\browser\not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (D:\Projects\event-ticket-booking\frontend\node_modules\jsdom\lib\jsdom\living\nodes\HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (D:\Projects\event-ticket-booking\frontend\node_modules\jsdom\lib\jsdom\living\generated\HTMLCanvasElement.js:131:58)
+    at D:\Projects\event-ticket-booking\frontend\node_modules\axe-core\axe.js:21334:49
+    at Object.get (D:\Projects\event-ticket-booking\frontend\node_modules\axe-core\axe.js:15329:23)
+    at _isIconLigature (D:\Projects\event-ticket-booking\frontend\node_modules\axe-core\axe.js:21333:41)
+    at D:\Projects\event-ticket-booking\frontend\node_modules\axe-core\axe.js:33295:54
+    at Array.some (<anonymous>)
+    at hasRealTextChildren (D:\Projects\event-ticket-booking\frontend\node_modules\axe-core\axe.js:33294:35)
+    at Rule.colorContrastMatches [as matches] (D:\Projects\event-ticket-booking\frontend\node_modules\axe-core\axe.js:33256:12) undefined
+
+stderr | src/a11y.test.jsx > manage page has no accessibility violations
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (D:\Projects\event-ticket-booking\frontend\node_modules\jsdom\lib\jsdom\browser\not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (D:\Projects\event-ticket-booking\frontend\node_modules\jsdom\lib\jsdom\living\nodes\HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (D:\Projects\event-ticket-booking\frontend\node_modules\jsdom\lib\jsdom\living\generated\HTMLCanvasElement.js:131:58)
+    at D:\Projects\event-ticket-booking\frontend\node_modules\axe-core\axe.js:21334:49
+    at Object.get (D:\Projects\event-ticket-booking\frontend\node_modules\axe-core\axe.js:15329:23)
+    at _isIconLigature (D:\Projects\event-ticket-booking\frontend\node_modules\axe-core\axe.js:21333:41)
+    at D:\Projects\event-ticket-booking\frontend\node_modules\axe-core\axe.js:33295:54
+    at Array.some (<anonymous>)
+    at hasRealTextChildren (D:\Projects\event-ticket-booking\frontend\node_modules\axe-core\axe.js:33294:35)
+    at Rule.colorContrastMatches [as matches] (D:\Projects\event-ticket-booking\frontend\node_modules\axe-core\axe.js:33256:12) undefined
+
+ ✓ src/a11y.test.jsx (6 tests) 855ms
+   ✓ login page has no accessibility violations  326ms
+ ✓ src/pages/AuthPage.test.jsx (5 tests) 3327ms
+   ✓ logs in, stores the token and opens the home page  811ms
+   ✓ shows the server error when login fails  657ms
+   ✓ registers a new user and logs them in when no email check is needed  659ms
+   ✓ sends a new organizer to enter the emailed code  664ms
+   ✓ sends an unverified user who logs in to the code page  532ms
+ ✓ src/pages/Events.test.jsx (7 tests) 3506ms
+   ✓ lists the events from the API  518ms
+   ✓ disables Book for sold-out and already started events  365ms
+   ✓ searches with the selected category  738ms
+   ✓ shows a message when nothing matches  328ms
+   ✓ books tickets, updates the seats and shows a message  587ms
+   ✓ cannot pick more tickets than seats left  447ms
+   ✓ shows the server error inside the booking window  520ms
+ ✓ src/pages/Manage.test.jsx (10 tests) 3938ms
+   ✓ shows each event with its status, tickets booked and seats left  300ms
+   ✓ creates an event and refreshes the list  961ms
+   ✓ sends the end time when one is entered  918ms
+   ✓ shows the server error when the event code already exists  682ms
+   ✓ edits an event with its current values filled in  437ms
+
+ Test Files  7 passed (7)
+      Tests  42 passed (42)
+   Start at  15:35:36
+   Duration  8.46s (transform 739ms, setup 3.08s, collect 5.26s, tests 13.55s, environment 13.03s, prepare 1.72s)
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   90.18 |    91.12 |   85.33 |   90.18 |                   
+ src               |   57.24 |       85 |   71.42 |   57.24 |                   
+  App.jsx          |       0 |        0 |       0 |       0 | 1-29              
+  AuthContext.jsx  |   91.89 |      100 |   85.71 |   91.89 | 44-46             
+  api.js           |      15 |        0 |       0 |      15 | 5-22              
+  categories.js    |     100 |      100 |     100 |     100 |                   
+  format.js        |     100 |      100 |     100 |     100 |                   
+  main.jsx         |       0 |        0 |       0 |       0 | 1-13              
+ src/components    |   92.12 |    93.57 |   88.57 |   92.12 |                   
+  ...eatsModal.jsx |   91.66 |    66.66 |     100 |   91.66 | 19-21             
+  AuthLayout.jsx   |     100 |      100 |     100 |     100 |                   
+  BookModal.jsx    |     100 |      100 |      80 |     100 |                   
+  BookingCard.jsx  |     100 |    85.71 |     100 |     100 | 36                
+  Brand.jsx        |     100 |       50 |     100 |     100 | 11                
+  ...kingModal.jsx |     100 |    85.71 |     100 |     100 | 26                
+  ...ventModal.jsx |     100 |      100 |     100 |     100 |                   
+  EventCard.jsx    |     100 |      100 |     100 |     100 |                   
+  EventFilters.jsx |     100 |      100 |      60 |     100 |                   
+  EventForm.jsx    |     100 |      100 |     100 |     100 |                   
+  Field.jsx        |     100 |      100 |     100 |     100 |                   
+  Modal.jsx        |     100 |    83.33 |     100 |     100 | 6                 
+  Navbar.jsx       |       0 |        0 |       0 |       0 | 1-41              
+  ...ctedRoute.jsx |     100 |      100 |     100 |     100 |                   
+  Toast.jsx        |     100 |      100 |     100 |     100 |                   
+ src/pages         |   99.48 |    89.91 |   88.46 |   99.48 |                   
+  AuthPage.jsx     |     100 |    96.66 |     100 |     100 | 20                
+  Events.jsx       |     100 |    81.81 |      60 |     100 | 11-12,40-62       
+  Manage.jsx       |     100 |    89.74 |   91.66 |     100 | 31,40-46,117      
+  MyBookings.jsx   |     100 |    85.71 |     100 |     100 | 19-31             
+  VerifyEmail.jsx  |   96.92 |    92.85 |     100 |   96.92 | 37-38             
+-------------------|---------|----------|---------|---------|-------------------
