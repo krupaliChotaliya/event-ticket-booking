@@ -178,7 +178,14 @@ Stored in `docs/screenshots/`: login/register, email verification, events dashbo
 
 ## Test Report
 
-Coverage reports for backend (pytest-cov) and frontend (Vitest) are in `docs/test-report/`.
+| Suite | Tests | Coverage | Full report |
+|---|---|---|---|
+| Backend (pytest, real PostgreSQL) | 119 passed | 97% | [test-by-test report](docs/test-report/README.md) |
+| Frontend (Vitest + Testing Library, incl. axe accessibility) | 42 passed | 90% | [test-by-test report](docs/test-report/README.md) |
+
+Regenerate: `cd backend && pytest -v --cov=app --cov-report=term-missing` and `cd frontend && npx vitest run --coverage`.
+
+The git history shows red-green-refactor: test commits come before the code that makes them pass.
 
 ## My AI Usage
 

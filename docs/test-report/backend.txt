@@ -1,0 +1,165 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- D:\Projects\event-ticket-booking\backend\.venv\Scripts\python.exe
+rootdir: D:\Projects\event-ticket-booking\backend
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0
+collecting ... collected 119 items
+
+tests/test_bookings.py::test_book_creates_confirmed_booking_and_reduces_seats PASSED [  0%]
+tests/test_bookings.py::test_booking_keeps_price_from_booking_time PASSED [  1%]
+tests/test_bookings.py::test_book_can_take_the_last_seats PASSED         [  2%]
+tests/test_bookings.py::test_book_rejects_invalid_ticket_count[0] PASSED [  3%]
+tests/test_bookings.py::test_book_rejects_invalid_ticket_count[-1] PASSED [  4%]
+tests/test_bookings.py::test_book_rejects_invalid_ticket_count[1.5] PASSED [  5%]
+tests/test_bookings.py::test_book_rejects_invalid_ticket_count[abc] PASSED [  5%]
+tests/test_bookings.py::test_book_rejects_more_tickets_than_seats PASSED [  6%]
+tests/test_bookings.py::test_book_rejects_past_event PASSED              [  7%]
+tests/test_bookings.py::test_book_missing_event_returns_404 PASSED       [  8%]
+tests/test_bookings.py::test_book_requires_login PASSED                  [  9%]
+tests/test_bookings.py::test_my_bookings_lists_only_own_bookings_with_event PASSED [ 10%]
+tests/test_bookings.py::test_my_bookings_requires_login PASSED           [ 10%]
+tests/test_bookings.py::test_cancel_marks_booking_cancelled_and_returns_seats PASSED [ 11%]
+tests/test_bookings.py::test_cancel_rejects_other_users_booking PASSED   [ 12%]
+tests/test_bookings.py::test_cancel_twice_is_rejected_and_seats_returned_once PASSED [ 13%]
+tests/test_bookings.py::test_cancel_rejects_started_event PASSED         [ 14%]
+tests/test_bookings.py::test_cancel_missing_booking_returns_404 PASSED   [ 15%]
+tests/test_cors.py::test_cors_allows_the_frontend_origin PASSED          [ 15%]
+tests/test_cors.py::test_cors_rejects_other_origins PASSED               [ 16%]
+tests/test_errors.py::test_app_error_returns_its_status_and_detail PASSED [ 17%]
+tests/test_errors.py::test_unexpected_error_returns_generic_500 PASSED   [ 18%]
+tests/test_event_stats.py::test_managed_events_show_tickets_booked_seats_left_and_revenue PASSED [ 19%]
+tests/test_event_stats.py::test_event_status_follows_its_start_and_end[starts0-ends0-upcoming] PASSED [ 20%]
+tests/test_event_stats.py::test_event_status_follows_its_start_and_end[starts1-ends1-ongoing] PASSED [ 21%]
+tests/test_event_stats.py::test_event_status_follows_its_start_and_end[starts2-ends2-completed] PASSED [ 21%]
+tests/test_event_stats.py::test_organizer_sees_only_their_events_including_completed PASSED [ 22%]
+tests/test_event_stats.py::test_admin_sees_all_events PASSED             [ 23%]
+tests/test_event_stats.py::test_user_cannot_view_managed_events PASSED   [ 24%]
+tests/test_event_stats.py::test_event_end_defaults_to_three_hours_after_start PASSED [ 25%]
+tests/test_event_stats.py::test_event_must_end_after_it_starts PASSED    [ 26%]
+tests/test_events.py::test_admin_creates_event PASSED                    [ 26%]
+tests/test_events.py::test_user_cannot_create_event PASSED               [ 27%]
+tests/test_events.py::test_create_event_requires_login PASSED            [ 28%]
+tests/test_events.py::test_create_rejects_duplicate_code PASSED          [ 29%]
+tests/test_events.py::test_create_rejects_invalid_data[invalid0] PASSED  [ 30%]
+tests/test_events.py::test_create_rejects_invalid_data[invalid1] PASSED  [ 31%]
+tests/test_events.py::test_create_rejects_invalid_data[invalid2] PASSED  [ 31%]
+tests/test_events.py::test_create_rejects_invalid_data[invalid3] PASSED  [ 32%]
+tests/test_events.py::test_list_shows_upcoming_events_by_date PASSED     [ 33%]
+tests/test_events.py::test_list_requires_login PASSED                    [ 34%]
+tests/test_events.py::test_search_filters_events[params0-expected0] PASSED [ 35%]
+tests/test_events.py::test_search_filters_events[params1-expected1] PASSED [ 36%]
+tests/test_events.py::test_search_filters_events[params2-expected2] PASSED [ 36%]
+tests/test_events.py::test_search_filters_events[params3-expected3] PASSED [ 37%]
+tests/test_events.py::test_search_filters_events[params4-expected4] PASSED [ 38%]
+tests/test_events.py::test_search_filters_events[params5-expected5] PASSED [ 39%]
+tests/test_events.py::test_search_filters_events[params6-expected6] PASSED [ 40%]
+tests/test_events.py::test_admin_updates_event PASSED                    [ 41%]
+tests/test_events.py::test_update_rejects_code_of_another_event PASSED   [ 42%]
+tests/test_events.py::test_update_missing_event_returns_404 PASSED       [ 42%]
+tests/test_events.py::test_user_cannot_update_event PASSED               [ 43%]
+tests/test_events.py::test_admin_deletes_event PASSED                    [ 44%]
+tests/test_events.py::test_delete_missing_event_returns_404 PASSED       [ 45%]
+tests/test_events.py::test_user_cannot_delete_event PASSED               [ 46%]
+tests/test_events.py::test_admin_adds_seats PASSED                       [ 47%]
+tests/test_events.py::test_add_seats_rejects_invalid_number[0] PASSED    [ 47%]
+tests/test_events.py::test_add_seats_rejects_invalid_number[-5] PASSED   [ 48%]
+tests/test_events.py::test_add_seats_rejects_invalid_number[1.5] PASSED  [ 49%]
+tests/test_events.py::test_add_seats_rejects_invalid_number[abc] PASSED  [ 50%]
+tests/test_events.py::test_add_seats_to_missing_event_returns_404 PASSED [ 51%]
+tests/test_events.py::test_user_cannot_add_seats PASSED                  [ 52%]
+tests/test_events.py::test_delete_rejects_event_with_bookings PASSED     [ 52%]
+tests/test_events.py::test_organizer_creates_an_event_they_own PASSED    [ 53%]
+tests/test_events.py::test_organizer_manages_their_own_event PASSED      [ 54%]
+tests/test_events.py::test_organizer_cannot_manage_another_organizers_event PASSED [ 55%]
+tests/test_events.py::test_admin_manages_any_event PASSED                [ 56%]
+tests/test_health.py::test_database_connection PASSED                    [ 57%]
+tests/test_health.py::test_health_endpoint PASSED                        [ 57%]
+tests/test_login.py::test_login_returns_token_for_user PASSED            [ 58%]
+tests/test_login.py::test_login_email_is_case_insensitive PASSED         [ 59%]
+tests/test_login.py::test_login_rejects_wrong_password PASSED            [ 60%]
+tests/test_login.py::test_login_rejects_unknown_email PASSED             [ 61%]
+tests/test_me.py::test_me_returns_logged_in_user PASSED                  [ 62%]
+tests/test_me.py::test_me_requires_token PASSED                          [ 63%]
+tests/test_me.py::test_me_rejects_invalid_token PASSED                   [ 63%]
+tests/test_notifications.py::test_booking_confirmation_email PASSED      [ 64%]
+tests/test_notifications.py::test_booking_cancellation_email PASSED      [ 65%]
+tests/test_notifications.py::test_failed_booking_sends_no_email PASSED   [ 66%]
+tests/test_notifications.py::test_changing_the_venue_emails_everyone_with_a_confirmed_booking PASSED [ 67%]
+tests/test_notifications.py::test_changing_the_time_emails_attendees PASSED [ 68%]
+tests/test_notifications.py::test_other_changes_send_no_email PASSED     [ 68%]
+tests/test_register.py::test_register_returns_created_user PASSED        [ 69%]
+tests/test_register.py::test_register_stores_hashed_password PASSED      [ 70%]
+tests/test_register.py::test_register_rejects_duplicate_email PASSED     [ 71%]
+tests/test_register.py::test_register_rejects_invalid_email PASSED       [ 72%]
+tests/test_register.py::test_register_rejects_short_password PASSED      [ 73%]
+tests/test_register.py::test_register_rejects_blank_name PASSED          [ 73%]
+tests/test_register.py::test_register_as_organizer PASSED                [ 74%]
+tests/test_register.py::test_register_cannot_create_an_admin PASSED      [ 75%]
+tests/test_register.py::test_register_rejects_same_email_in_other_case PASSED [ 76%]
+tests/test_register.py::test_register_rejects_password_longer_than_bcrypt_limit PASSED [ 77%]
+tests/test_register.py::test_register_accepts_the_shortest_and_longest_password PASSED [ 78%]
+tests/test_security.py::test_password_is_hashed_and_verifiable PASSED    [ 78%]
+tests/test_security.py::test_access_token_contains_user_id PASSED        [ 79%]
+tests/test_security.py::test_invalid_token_is_rejected PASSED            [ 80%]
+tests/test_security.py::test_expired_token_is_rejected PASSED            [ 81%]
+tests/test_security.py::test_weak_jwt_secret_is_refused PASSED           [ 82%]
+tests/test_security.py::test_token_signed_with_another_secret_is_rejected PASSED [ 83%]
+tests/test_security.py::test_token_for_a_deleted_user_is_rejected PASSED [ 84%]
+tests/test_security.py::test_responses_carry_security_headers PASSED     [ 84%]
+tests/test_security.py::test_a_failing_mail_server_does_not_break_the_request PASSED [ 85%]
+tests/test_verification.py::test_register_emails_a_code_and_leaves_user_unverified PASSED [ 86%]
+tests/test_verification.py::test_login_is_blocked_until_the_email_is_verified PASSED [ 87%]
+tests/test_verification.py::test_correct_code_verifies_the_email_and_logs_in PASSED [ 88%]
+tests/test_verification.py::test_wrong_code_is_rejected PASSED           [ 89%]
+tests/test_verification.py::test_expired_code_is_rejected PASSED         [ 89%]
+tests/test_verification.py::test_code_is_locked_after_too_many_wrong_attempts PASSED [ 90%]
+tests/test_verification.py::test_resend_sends_a_fresh_working_code PASSED [ 91%]
+tests/test_verification.py::test_resend_does_not_reveal_unknown_emails PASSED [ 92%]
+tests/test_verification.py::test_registration_skips_verification_when_turned_off PASSED [ 93%]
+tests/test_verification.py::test_resend_is_throttled_right_after_a_code_was_sent PASSED [ 94%]
+tests/test_verification.py::test_resend_works_again_after_the_cooldown PASSED [ 94%]
+tests/test_verification.py::test_a_code_cannot_be_used_twice PASSED      [ 95%]
+tests/test_verification.py::test_verifying_an_unknown_email_gives_the_same_error PASSED [ 96%]
+tests/test_verification.py::test_malformed_codes_are_rejected[12345] PASSED [ 97%]
+tests/test_verification.py::test_malformed_codes_are_rejected[1234567] PASSED [ 98%]
+tests/test_verification.py::test_malformed_codes_are_rejected[abcdef] PASSED [ 99%]
+tests/test_verification.py::test_malformed_codes_are_rejected[12 456] PASSED [100%]
+
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.12.10-final-0 _______________
+
+Name                            Stmts   Miss  Cover   Missing
+-------------------------------------------------------------
+app\__init__.py                     0      0   100%
+app\api\__init__.py                 0      0   100%
+app\api\auth.py                    21      0   100%
+app\api\bookings.py                14      0   100%
+app\api\deps.py                    21      0   100%
+app\api\events.py                  29      0   100%
+app\api\health.py                   5      0   100%
+app\core\__init__.py                0      0   100%
+app\core\config.py                 16      0   100%
+app\core\errors.py                 25      0   100%
+app\core\mailer.py                 23     12    48%   12-24
+app\core\security.py               19      0   100%
+app\db\__init__.py                  0      0   100%
+app\db\base.py                      2      0   100%
+app\db\session.py                   9      2    78%   14-15
+app\main.py                        19      0   100%
+app\models\__init__.py              5      0   100%
+app\models\booking.py              20      0   100%
+app\models\event.py                29      0   100%
+app\models\user.py                 20      0   100%
+app\schemas\__init__.py             0      0   100%
+app\schemas\auth.py                26      0   100%
+app\schemas\booking.py             13      0   100%
+app\schemas\event.py               39      0   100%
+app\services\__init__.py            0      0   100%
+app\services\auth.py               62      1    98%   78
+app\services\booking.py            40      0   100%
+app\services\event.py              83      0   100%
+app\services\notifications.py      18      0   100%
+-------------------------------------------------------------
+TOTAL                             558     15    97%
+======================= 119 passed in 68.26s (0:01:08) ========================
