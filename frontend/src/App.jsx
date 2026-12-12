@@ -6,6 +6,7 @@ import { ToastProvider } from './components/Toast'
 import Admin from './pages/Admin'
 import AuthPage from './pages/AuthPage'
 import Events from './pages/Events'
+import MyBookings from './pages/MyBookings'
 
 export default function App() {
   return (
@@ -14,6 +15,7 @@ export default function App() {
         <Navbar />
         <Routes>
           <Route path="/" element={<ProtectedRoute><Events /></ProtectedRoute>} />
+          <Route path="/bookings" element={<ProtectedRoute><MyBookings /></ProtectedRoute>} />
           <Route path="/admin" element={<ProtectedRoute admin><Admin /></ProtectedRoute>} />
           <Route path="/login" element={<AuthPage mode="login" />} />
           <Route path="/register" element={<AuthPage mode="register" />} />
